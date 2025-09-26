@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MzansiPDF</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; font-size: 0.9rem; }
+  .container { max-width: 960px; }
+  input[type=file] { font-size: 0.85rem; }
+  .coming-soon { 
+    font-size: 0.85rem; 
+    color: #f59e0b; 
+    font-weight: 600; 
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex flex-col min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md py-3 px-6 flex justify-between items-center sticky top-0 z-10">
+  <img src="images/mzansipdflogo.png" alt="TriosonArtsLogo" style="width:auto; height:48px; border-radius:50%; margin:5px;">
+  <span style="font-size:20px; font-weight:bold; text-shadow:0 0 90px gold;">MzansiPDF</span>
+  <div class="hidden md:flex gap-6 text-gray-700 font-semibold">
+    <a href="#home" class="hover:text-indigo-600">Home</a>
+    <a href="socials.html" class="hover:text-indigo-600">Socials</a>
+    <a href="about.html" class="hover:text-indigo-600">About</a>
+    <a href="contacts.html" class="hover:text-indigo-600">Contact</a>
+  </div>
+</nav>
+
+<main id="home" class="flex-1 flex items-center justify-center px-4 py-10">
+  <div class="container mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+    <h1 class="text-3xl font-bold text-center mb-2 text-indigo-600">PDF Tools & More</h1>
+    <p class="text-center text-gray-500 mb-8 text-sm">
+      Convert, merge, compress your files — all locally, no upload required. Some features are coming soon!
+    </p>
+    <p class="text-center text-gray-500 mb-8 text-sm">
+      NOTICE : We recommend you refresh the website before (re)using a feature
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Image to PDF -->
+      <div class="bg-gray-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-indigo-700 mb-3">Images → PDF</h3>
+        <input type="file" id="imgInput" accept="image/*" multiple class="mb-3">
+        <button onclick="convertToPDF()" class="bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700 text-sm">Convert</button>
+        <a id="downloadConverted" class="hidden mt-2 text-green-600 text-xs hover:underline">Download PDF</a>
+      </div>
+
+      <!-- Merge PDFs -->
+      <div class="bg-gray-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-indigo-700 mb-3">Merge PDFs</h3>
+        <input type="file" id="mergeInput" accept="application/pdf" multiple class="mb-3">
+        <button onclick="mergePDFs()" class="bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700 text-sm">Merge</button>
+        <a id="downloadMerged" class="hidden mt-2 text-green-600 text-xs hover:underline">Download Merged PDF</a>
+      </div>
+
+      <!-- Compress PDFs (Locked) -->
+      <div class="bg-gray-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-indigo-700 mb-3">Compress PDF</h3>
+        <input type="file" id="compressInput" accept="application/pdf" class="mb-3" disabled>
+        <button class="bg-gray-400 text-white px-3 py-2 rounded-lg text-sm cursor-not-allowed" disabled>Compress</button>
+        <div class="coming-soon">Feature Coming Soon</div>
+      </div>
+
+      <!-- Word to PDF (Locked) -->
+      <div class="bg-gray-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-indigo-700 mb-3">Word → PDF</h3>
+        <input type="file" id="wordInput" accept=".doc,.docx" class="mb-3" disabled>
+        <button class="bg-gray-400 text-white px-3 py-2 rounded-lg text-sm cursor-not-allowed" disabled>Convert</button>
+        <div class="coming-soon">Feature Coming Soon</div>
+      </div>
+
+      <!-- Music Locker (Locked) -->
+      <div class="bg-gray-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-purple-700 mb-3">Music ZIP Locker</h3>
+        <input type="file" id="musicInput" accept=".mp3,.wav" multiple class="mb-3" disabled>
+        <button class="bg-gray-400 text-white px-3 py-2 rounded-lg text-sm cursor-not-allowed" disabled>Create Locked ZIP</button>
+        <div class="coming-soon">Feature Coming Soon</div>
+      </div>
+
+      <!-- Coming Soon Box -->
+      <div class="bg-yellow-50 p-5 rounded-xl shadow border flex flex-col items-center">
+        <h3 class="text-base font-bold text-yellow-600 mb-3">Features Coming Soon</h3>
+        <ul class="text-gray-700 text-sm list-disc pl-5">
+          <li>PDF Password Protection</li>
+          <li>Merged PDF Password Lock</li>
+          <li>Compressed PDF Password Lock</li>
+          <li>Word → PDF</li>
+          <li>Music ZIP Password Lock</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<section id="about" class="bg-white py-10 border-t border-gray-200">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-2xl font-bold text-gray-800 mb-3">About Us</h2>
+    <p class="text-gray-600 text-sm">
+      Mzansi PDF Tools is a free, privacy-friendly toolkit formed in 2025. We help businesses and students manage documents locally. No data is uploaded or stored.
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="bg-gray-50 py-10 border-t border-gray-200">
+  <div class="max-w-xl mx-auto text-center">
+    <h2 class="text-2xl font-bold text-gray-800 mb-3">Contacts</h2>
+    <p class="text-gray-600 text-sm">
+      Reach out at <a href="mailto:support@mzansipdf.co.za" class="text-indigo-600 hover:underline">support@mzansipdf.co.za</a>
+    </p>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-400 text-center text-xs py-4">
+  <p>&copy; <span id="year"></span> Mzansi PDF Tools · All rights reserved</p>
+</footer>
+
+<!-- PDF-lib -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+let processedFiles = [];
+
+// ---------------- Image to PDF ----------------
+async function convertToPDF() {
+  const files = document.getElementById("imgInput").files;
+  if (!files.length) return alert("Select images!");
+  if (files.length > 5) return alert("Max 5 images allowed!");
+  const { PDFDocument } = PDFLib;
+  const pdfDoc = await PDFDocument.create();
+  for (const file of files) {
+    const imgBytes = await file.arrayBuffer();
+    let img;
+    if (file.type.includes("jpeg") || file.type.includes("jpg")) {
+      img = await pdfDoc.embedJpg(imgBytes);
+    } else {
+      img = await pdfDoc.embedPng(imgBytes);
+    }
+    const page = pdfDoc.addPage([img.width, img.height]);
+    page.drawImage(img, { x:0, y:0, width:img.width, height:img.height });
+  }
+  const pdfBytes = await pdfDoc.save();
+  const blob = new Blob([pdfBytes], { type:"application/pdf" });
+  const link = document.getElementById("downloadConverted");
+  link.href = URL.createObjectURL(blob);
+  link.download = "converted.pdf";
+  link.textContent = "Download PDF";
+  link.classList.remove("hidden");
+}
+
+// ---------------- Merge PDFs ----------------
+async function mergePDFs() {
+  const files = document.getElementById("mergeInput").files;
+  if (!files.length) return alert("Select PDF files!");
+  const { PDFDocument } = PDFLib;
+  const mergedPdf = await PDFDocument.create();
+  for (const file of files) {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await PDFDocument.load(arrayBuffer);
+    const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+    pages.forEach((page) => mergedPdf.addPage(page));
+  }
+  const pdfBytes = await mergedPdf.save();
+  const blob = new Blob([pdfBytes], { type:"application/pdf" });
+  const link = document.getElementById("downloadMerged");
+  link.href = URL.createObjectURL(blob);
+  link.download = "merged.pdf";
+  link.textContent = "Download Merged PDF";
+  link.classList.remove("hidden");
+}
+</script>
+</body>
+</html>
